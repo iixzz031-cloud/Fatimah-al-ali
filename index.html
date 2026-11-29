@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d24">
+<title>مدار | مخطط المذاكرة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#080c20;--panel:rgba(20,27,57,.78);--line:rgba(151,169,255,.16);--text:#f2f4ff;--muted:#a5afd2;--purple:#a78bfa;--cyan:#67e8f9;--pink:#f0abfc;--green:#86efac}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;background:radial-gradient(ellipse at 15% 10%,#24235a 0,transparent 35%),radial-gradient(ellipse at 85% 25%,#102c51 0,transparent 32%),linear-gradient(145deg,#070a1a,#101633 55%,#080d21);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 75% 12%,#fff 99%,transparent),radial-gradient(2px 2px at 42% 68%,#c4b5fd 99%,transparent),radial-gradient(1px 1px at 88% 78%,#fff 99%,transparent),radial-gradient(1px 1px at 25% 85%,#fff 99%,transparent),radial-gradient(1px 1px at 60% 38%,#fff 99%,transparent);background-size:260px 220px}
+.wrap{width:min(1120px,92%);margin:auto;position:relative;padding:34px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#22d3ee);font-size:24px;box-shadow:0 0 30px #8b5cf655}.brand h1{font-size:23px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.date{color:var(--muted);font-size:13px;text-align:left}
+.hero{padding:30px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(115deg,rgba(57,54,119,.6),rgba(17,37,67,.55));position:relative;overflow:hidden;margin-bottom:20px}.hero:after{content:"🪐";position:absolute;font-size:105px;left:30px;top:12px;opacity:.22;transform:rotate(-18deg)}.eyebrow{color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:1px}.hero h2{font-size:clamp(23px,4vw,34px);margin:9px 0}.hero p{color:#c1c9e7;margin:0;max-width:600px;line-height:1.8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0 24px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(12px)}.stat{padding:17px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font:700 25px 'Space Grotesk',sans-serif;margin-top:7px}.layout{display:grid;grid-template-columns:1.05fr 1.4fr;gap:18px}.panel{padding:21px}.panel h3{font-size:17px;margin:0 0 17px}.field{margin-bottom:13px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}input,select{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:#0b1230;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--purple)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;padding:12px 16px;font:600 14px 'IBM Plex Sans Arabic';cursor:pointer;color:#081126;background:linear-gradient(100deg,var(--cyan),#a78bfa);transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{color:var(--text);background:#29345e;border:1px solid var(--line)}.btn.full{width:100%}.hint{font-size:11px;color:var(--muted);line-height:1.7;margin:10px 0 0}.progress-head{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:0 0 8px}.track{height:9px;border-radius:20px;background:#293253;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#a78bfa);border-radius:20px;transition:width .3s}.task-list{display:grid;gap:10px}.task{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);background:#111a39;border-radius:14px}.task.done{opacity:.58}.task.done .task-name{text-decoration:line-through}.check{width:21px;height:21px;accent-color:#a78bfa;flex-shrink:0}.task-info{min-width:0;flex:1}.task-name{font-weight:600;font-size:13px}.task-meta{font-size:11px;color:var(--muted);margin-top:4px}.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#29234f;color:#d8caff;white-space:nowrap}.delete{border:0;background:transparent;color:#fda4af;font-size:18px;cursor:pointer}.empty{color:var(--muted);text-align:center;padding:28px 8px;font-size:13px}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.timer{text-align:center}.clock{font:700 clamp(36px,7vw,52px) 'Space Grotesk';letter-spacing:2px;margin:15px 0;color:var(--cyan)}.timer-actions{display:flex;gap:9px;justify-content:center}.timer-actions button{min-width:90px}.days{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.day{padding:7px 12px;border-radius:10px;background:#172143;color:var(--muted);font-size:11px}.day.active{background:#51418d;color:white}.foot{text-align:center;color:#7f8bb5;font-size:11px;margin-top:28px}
+@media(max-width:760px){.layout,.bottom{grid-template-columns:1fr}.hero:after{font-size:70px;left:10px;top:25px}.hero{padding:23px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.top{align-items:flex-start}.date{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">✦</div><div><h1>مَدار</h1><p>مساحتك الصغيرة لإنجازات كبيرة</p></div></div>
+    <div class="date" id="today"></div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">YOUR STUDY UNIVERSE</div>
+    <h2>كل إنجاز… يقرّبك من مجرّتك ✨</h2>
+    <p>رتّب جلساتك، تابع تقدمك، وخذ استراحة بين كل مهمة والثانية. خطتك تبدأ بخطوة بسيطة اليوم.</p>
+  </section>
+  <section class="stats">
+    <div class="stat"><span>المهام المكتملة</span><strong id="doneCount">0</strong></div>
+    <div class="stat"><span>إجمالي وقت المذاكرة</span><strong id="totalTime">0 د</strong></div>
+    <div class="stat"><span>نسبة الإنجاز</span><strong id="percent">0%</strong></div>
+  </section>
+  <main class="layout">
+    <section class="panel">
+      <h3>＋ أضيفي جلسة مذاكرة</h3>
+      <form id="taskForm">
+        <div class="field"><label for="subject">المادة</label><select id="subject" required>
+          <option>رياضيات</option><option>حاسب</option><option>فيزياء</option><option>كيمياء</option><option>خوارزميات ومنطق</option><option>تجميع الحاسب وتشغيله</option>
+        </select></div>
+        <div class="field"><label for="taskName">عنوان المهمة</label><input id="taskName" placeholder="مثال: حل مسائل الفصل الثالث" required maxlength="70"></div>
+        <div class="two">
+          <div class="field"><label for="duration">المدة (دقيقة)</label><input id="duration" type="number" min="5" max="300" value="45" required></div>
+          <div class="field"><label for="day">اليوم</label><select id="day"><option>اليوم</option><option>غدًا</option><option>السبت</option><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option></select></div>
+        </div>
+        <button class="btn full" type="submit">أضيفي إلى خطتي ✦</button>
+      </form>
+      <p class="hint">نصيحة المدار: قسّمي الدروس الكبيرة إلى مهام قصيرة، وحددي مدة واقعية لكل جلسة.</p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+      <h3>📈 تقدمك</h3>
+      <div class="progress-head"><span>رحلتك نحو الهدف</span><b id="progressText">0 من 0</b></div>
+      <div class="track"><div class="fill" id="progressFill"></div></div>
+    </section>
+    <section class="panel">
+      <h3>☄️ جدول رحلتك الدراسية</h3>
+      <div class="days"><span class="day active">كل المهام</span><span class="day">خطوة بخطوة</span></div>
+      <div class="task-list" id="taskList"><div class="empty">ما فيه مهام حتى الآن… أضيفي أول جلسة وانطلقي! 🌙</div></div>
+      <div style="display:flex;gap:9px;margin-top:15px;flex-wrap:wrap">
+        <button class="btn secondary" id="suggestBtn" type="button">اقترحي لي جلسة</button>
+        <button class="btn secondary" id="clearDone" type="button">حذف المكتمل</button>
+      </div>
+      <p class="hint" id="suggestion" aria-live="polite"></p>
+    </section>
+  </main>
+  <section class="bottom">
+    <section class="panel timer">
+      <h3>⏱️ مؤقّت التركيز</h3>
+      <p class="hint">جلسة تركيز قصيرة — خذي استراحة بعد انتهائها.</p>
+      <div class="clock" id="clock">25:00</div>
+      <div class="timer-actions"><button class="btn" id="startTimer">ابدئي</button><button class="btn secondary" id="resetTimer">إعادة</button></div>
+    </section>
+    <section class="panel">
+      <h3>🌌 تذكير لطيف</h3>
+      <p style="line-height:2;color:#c5cdea;font-size:14px">مو لازم تنجزين كل شيء دفعة وحدة. جلسة واحدة بتركيز أفضل من ساعات بتشتت. خذي نفس، ابدئي، واحتفلي بكل تقدم مهما كان صغيرًا.</p>
+      <div class="tag">Small steps, big galaxies</div>
+    </section>
+  </section>
+  <footer class="foot">صُنع بحب… وتحت سماء مليئة بالنجوم ✦ · تُحفظ مهامك تلقائيًا على هذا الجهاز</footer>
+</div>
+<script>
+const subjects=['رياضيات','حاسب','فيزياء','كيمياء','خوارزميات ومنطق','تجميع الحاسب وتشغيله'];
+let tasks=JSON.parse(localStorage.getItem('madarTasks')||'[]');
+let seconds=25*60, timer=null, elapsed=0;
+const $=id=>document.getElementById(id);
+$('today').textContent=new Intl.DateTimeFormat('ar-SA',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+function save(){localStorage.setItem('madarTasks',JSON.stringify(tasks));render()}
+function render(){
+ const done=tasks.filter(t=>t.done).length,total=tasks.length,mins=tasks.filter(t=>t.done).reduce((s,t)=>s+t.duration,0);
+ $('doneCount').textContent=done;$('totalTime').textContent=mins>=60?`${Math.floor(mins/60)} س ${mins%60} د`:`${mins} د`;
+ $('percent').textContent=(total?Math.round(done/total*100):0)+'%';$('progressText').textContent=`${done} من ${total}`;$('progressFill').style.width=(total?done/total*100:0)+'%';
+ $('taskList').innerHTML='';
+ if(!total){$('taskList').innerHTML='<div class="empty">ما فيه مهام حتى الآن… أضيفي أول جلسة وانطلقي! 🌙</div>';return}
+ tasks.forEach(t=>{
+  const el=document.createElement('div');el.className='task'+(t.done?' done':'');
+  const check=document.createElement('input');check.type='checkbox';check.className='check';check.checked=t.done;check.setAttribute('aria-label','إكمال المهمة');check.onchange=()=>{t.done=check.checked;save()};
+  const info=document.createElement('div');info.className='task-info';
+  const name=document.createElement('div');name.className='task-name';name.textContent=t.name;
+  const meta=document.createElement('div');meta.className='task-meta';meta.textContent=`${t.subject} · ${t.day} · ${t.duration} دقيقة`;
+  info.append(name,meta);const tag=document.createElement('span');tag.className='tag';tag.textContent=t.subject;
+  const del=document.createElement('button');del.className='delete';del.textContent='×';del.title='حذف المهمة';del.onclick=()=>{tasks=tasks.filter(x=>x.id!==t.id);save()};
+  el.append(check,info,del);$('taskList').append(el);
+ });
+}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();tasks.push({id:Date.now(),subject:$('subject').value,name:$('taskName').value.trim(),duration:Number($('duration').value),day:$('day').value,done:false});$('taskName').value='';save()});
+$('clearDone').onclick=()=>{tasks=tasks.filter(t=>!t.done);save()};
+$('suggestBtn').onclick=()=>{
+ const next=tasks.find(t=>!t.done);
+ $('suggestion').textContent=next?`اقتراحك الآن: ${next.subject} — ${next.name} (${next.duration} دقيقة). ابدئي بها! 🚀`:'أضيفي مهامك أولًا، وسأقترح عليك المهمة التالية غير المكتملة.';
+};
+function showClock(){ $('clock').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0') }
+$('startTimer').onclick=()=>{
+ if(timer){clearInterval(timer);timer=null;$('startTimer').textContent='متابعة';return}
+ $('startTimer').textContent='إيقاف مؤقت';
+ timer=setInterval(()=>{seconds--;showClock();if(seconds<=0){clearInterval(timer);timer=null;$('startTimer').textContent='ابدئي';alert('أحسنتِ! انتهت جلسة التركيز. خذي استراحة قصيرة 🌟');seconds=25*60;showClock()}},1000);
+};
+$('resetTimer').onclick=()=>{clearInterval(timer);timer=null;seconds=25*60;showClock();$('startTimer').textContent='ابدئي'};
+render();showClock();
+</script>
+</body>
+</html>
